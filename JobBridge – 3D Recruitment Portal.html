@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>JobBridge – College Recruitment Portal</title>
+<meta name="claude:search" content="Interactive 3D prototype of JobBridge, a college faculty and staff recruitment portal. A 3D hero scene with an animated cursor leads to a login that asks for Admin, HR or Applicant. Each role opens its own dashboard with tabs: applicants browse positions and track applications, HR shortlists and schedules interviews, admins manage vacancies, HR accounts and audit logs.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f2ff;--surf:#fff;--ink:#17143a;--mute:#5f5b85;--line:#dcd8f5;--gold:#5b4bd6;--teal:#4a5bd0;--navy:#17143a;--ok:#1d8a52;--bad:#c0392b;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#100e24;--surf:#1b1842;--ink:#f1eeff;--mute:#aaa5d6;--line:#3a3478;--gold:#b9adff;--teal:#8fb4ff;--ok:#4fd18b;--bad:#ff7a6b}}
+:root[data-theme="dark"]{--bg:#100e24;--surf:#1b1842;--ink:#f1eeff;--mute:#aaa5d6;--line:#3a3478;--gold:#b9adff;--teal:#8fb4ff;--ok:#4fd18b;--bad:#ff7a6b}
+*{box-sizing:border-box}html{scroll-padding-top:70px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Poppins,system-ui,sans-serif}
+h1,h2,h3,h4{font-family:Poppins,sans-serif;line-height:1.12;margin:0}a{color:inherit}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+@media (hover:hover) and (pointer:fine){*{cursor:none!important}}
+#cd,#cr,.tr{mix-blend-mode:difference;position:fixed;left:0;top:0;pointer-events:none;z-index:9999;border-radius:50%;will-change:transform}
+#cd{width:8px;height:8px;margin:-4px 0 0 -4px;background:#fff}
+#cr{width:38px;height:38px;margin:-19px 0 0 -19px;border:1.5px solid #fff;transition:width .25s,height .25s,margin .25s,background .25s,border-color .25s}
+#cr.h{width:64px;height:64px;margin:-32px 0 0 -32px;background:rgba(255,255,255,.22);border-color:#fff}
+#cr.d{width:26px;height:26px;margin:-13px 0 0 -13px;background:rgba(255,255,255,.5)}
+.tr{width:6px;height:6px;margin:-3px 0 0 -3px;background:#fff}
+@media (hover:none),(pointer:coarse){#cd,#cr,.tr{display:none}}
+nav{position:fixed;top:14px;left:14px;right:14px;z-index:20;display:flex;align-items:center;gap:22px;padding:18px 4vw;border-radius:22px;color:#fff;transition:background .3s,padding .3s}nav.sc{background:rgba(23,20,58,.78);backdrop-filter:blur(16px);padding:11px 4vw}
+.logo{font:800 22px Poppins,sans-serif;text-decoration:none;display:flex;align-items:center;gap:9px}.nl{flex:1;display:flex;justify-content:center;gap:34px}.tl{background:none;border:0;color:#fff;font:500 14px Poppins,sans-serif}.tl:hover{color:#b9adff}.logo b{color:#b9adff}
+.mk{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#b9adff,#8fb4ff);display:grid;place-items:center;color:#17143a;font-size:16px}
+nav a.l{font-size:14px;text-decoration:none;opacity:.8;position:relative}nav a.l:after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:0;background:#b9adff;transition:width .25s}nav a.l:hover{opacity:1}nav a.l:hover:after{width:100%}
+.btn{border:0;border-radius:999px;padding:12px 26px;font:600 15px Poppins,sans-serif;background:linear-gradient(135deg,#7f71f0,#5546d1);color:#fff;transition:transform .2s,box-shadow .2s;text-decoration:none;display:inline-block;position:relative}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(185,173,255,.4)}.btn.g{background:transparent;color:inherit;border:1.5px solid currentColor}.btn.s{padding:7px 14px;font-size:13px}.btn.n{background:var(--navy);color:#fff}.btn.r{background:var(--bad);color:#fff}.btn[disabled]{opacity:.45;pointer-events:none}
+.menu{display:none;background:none;border:0;color:inherit;font-size:26px}
+#hero{position:relative;margin:14px;min-height:calc(100vh - 28px);border-radius:22px;display:grid;align-items:center;padding:110px 5vw 70px;background:radial-gradient(ellipse at 72% 40%,#6f60dc 0%,#4b3fb0 42%,#2f2985 100%);color:#fff;overflow:hidden}
+.au{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;animation:dr 16s ease-in-out infinite alternate}
+.au.a{width:46vw;height:46vw;background:#2a3a9a;right:-8vw;top:-10vw}.au.b{width:34vw;height:34vw;background:#4a5bd0;left:-6vw;bottom:-12vw;animation-delay:-6s}.au.c{width:22vw;height:22vw;background:#b8801a;right:20vw;bottom:-6vw;animation-delay:-11s;opacity:.35}
+@keyframes dr{to{transform:translate(5vw,4vw) scale(1.15)}}
+#c{position:absolute;inset:0;width:100%;height:100%}
+.hero-t{position:relative;max-width:600px;pointer-events:none}.hero-t>*{pointer-events:auto}
+.hero-t h1{font-size:clamp(38px,5.4vw,72px);font-weight:800;color:#fff;letter-spacing:-.02em}.sub{font:700 14px Poppins,sans-serif;letter-spacing:.16em;margin:20px 0 10px;color:#fff}.hb{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.btn.dk{background:#0d0b1f;color:#fff;border:1px solid rgba(255,255,255,.12)}.pl{display:inline-flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-size:14px;margin-left:18px}.pl i{width:30px;height:30px;border-radius:50%;border:1.5px solid #fff;display:grid;place-items:center;font-style:normal;font-size:9px}
+.hero-t p{font-size:15px;color:#e4e0ff;margin:6px 0 34px;max-width:42ch}
+.glass{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(14px);border-radius:16px}
+.stats{display:flex;gap:12px;margin-top:36px;flex-wrap:wrap}.stats div{padding:12px 20px}.stats b{display:block;font:800 28px Poppins,sans-serif;color:#b9adff}.stats span{font-size:13px;color:#d6d1ff}
+.mq{background:#17143a;color:#b9adff;overflow:hidden;white-space:nowrap;border-block:1px solid #3a3478;font:600 20px Poppins,sans-serif;padding:14px 0}
+.mq div{display:inline-block;animation:mq 30s linear infinite}.mq span{margin:0 26px}.mq i{color:#8fb4ff;font-style:normal}
+@keyframes mq{to{transform:translateX(-50%)}}
+section.s{padding:96px 5vw;max-width:1200px;margin:auto}
+.s h2{font-size:clamp(30px,4.2vw,50px);margin-bottom:12px;max-width:18ch}.s>p{color:var(--mute);max-width:62ch;margin:0 0 36px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:24px;transition:box-shadow .25s,transform .15s}.card:hover{box-shadow:0 20px 44px rgba(10,14,50,.22)}
+.card h3{font-size:21px;margin:8px 0}.ft h3{color:var(--gold)}.ft p{margin:0;color:var(--mute);font-size:15px}
+.tag{font-size:12px;padding:3px 11px;border-radius:99px;background:rgba(143,180,255,.16);color:var(--teal);font-weight:600;display:inline-block}.tag.t{background:rgba(185,173,255,.2);color:var(--gold)}.tag.ok{background:rgba(79,209,139,.18);color:var(--ok)}.tag.bad{background:rgba(255,122,107,.16);color:var(--bad)}
+.steps{display:flex;overflow-x:auto;padding:6px 0 10px}.step{flex:1;min-width:130px;text-align:center;position:relative;padding:0 6px}
+.step i{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;margin:0 auto 10px;background:var(--navy);color:#b9adff;font:800 21px Poppins,sans-serif;font-style:normal;position:relative;z-index:1;box-shadow:0 0 0 6px rgba(185,173,255,.12)}
+.step:not(:last-child):after{content:"";position:absolute;top:29px;left:50%;width:100%;height:2px;background:linear-gradient(90deg,#b9adff,var(--line))}.step span{font-size:14px;font-weight:600}
+.cta{margin:0 5vw 80px;border-radius:24px;padding:56px 6vw;background:linear-gradient(135deg,#4b3fb0,#7c6df0);color:#fff;text-align:center;position:relative;overflow:hidden}.cta h2{font-size:clamp(28px,4vw,44px);margin-bottom:12px}.cta p{color:#d3dbf5;margin:0 auto 24px;max-width:50ch}
+footer{background:#0d0b1f;color:#aaa5d6;padding:52px 5vw 28px;font-size:14px}footer .f{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:24px;max-width:1200px;margin:auto}footer h4{color:#b9adff;margin:0 0 8px}footer a{display:block;text-decoration:none;margin:4px 0}
+.dlg{position:fixed;inset:0;z-index:60;display:none;place-items:center;background:rgba(5,7,20,.75);backdrop-filter:blur(6px);padding:16px}.dlg.on{display:grid}
+.box{background:var(--surf);color:var(--ink);border-radius:20px;max-width:560px;width:100%;max-height:90vh;overflow:auto;padding:30px;animation:pop .3s}
+@keyframes pop{from{transform:scale(.92) translateY(14px);opacity:0}}
+.box h3{font-size:27px;margin-bottom:4px}.box form,.fm{display:grid;gap:10px;margin-top:14px}
+input,select,textarea{padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;width:100%}
+.pick{display:grid;gap:12px;margin-top:16px}.pick button{display:flex;gap:14px;align-items:center;text-align:left;padding:16px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;transition:transform .2s,border-color .2s}
+.pick button:hover{transform:translateX(6px);border-color:#b9adff}.pick .mk{width:44px;height:44px;font-size:20px;flex:none}.pick b{font:700 18px Poppins,sans-serif;display:block}.pick span{font-size:13px;color:var(--mute)}
+.note{font-size:13px;color:var(--mute)}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}.seg button{flex:1;padding:10px;border:0;background:none;color:var(--ink);font:600 14px inherit}.seg button.on{background:var(--navy);color:#b9adff}
+#app{position:fixed;inset:0;z-index:40;display:none;grid-template-columns:250px 1fr;background:var(--bg)}#app.on{display:grid}
+.sb{background:linear-gradient(180deg,#17143a,#100e24);color:#f1eeff;padding:20px 14px;display:flex;flex-direction:column;gap:4px;overflow:auto}
+.sb .logo{margin:0 6px 18px;font-size:21px}.sb button{text-align:left;border:0;background:none;color:#aab2d8;padding:11px 14px;border-radius:10px;font:500 15px inherit;display:flex;justify-content:space-between;transition:background .2s,color .2s}
+.sb button:hover{background:rgba(255,255,255,.07);color:#fff}.sb button.on{background:rgba(185,173,255,.16);color:#b9adff}.sb em{font-style:normal;background:#b9adff;color:#17143a;border-radius:99px;padding:0 8px;font-size:12px;font-weight:700}
+.sb .out{margin-top:auto;border:1px solid #3a3478}
+.mn{overflow:auto;padding:28px 4vw 60px}.mn h2{font-size:32px}.hd{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:0 0 22px}.kpi div{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:16px}.kpi b{font:800 30px Poppins,sans-serif;color:var(--teal);display:block}.kpi span{font-size:13px;color:var(--mute)}
+.pn{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:18px;overflow-x:auto}.pn h3{font-size:20px;margin-bottom:12px}
+table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;color:var(--mute);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line)}td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}.ac{display:flex;gap:6px;flex-wrap:wrap}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}.bar input{flex:1;min-width:180px}.bar select{width:auto}
+.ring{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--teal) calc(var(--p)*1%),var(--line) 0)}.ring b{width:74px;height:74px;border-radius:50%;background:var(--surf);display:grid;place-items:center;font:800 22px Poppins,sans-serif}
+.pg{display:flex;gap:6px;margin-top:12px}.pg i{flex:1;height:6px;border-radius:9px;background:var(--line)}.pg i.on{background:linear-gradient(90deg,#b9adff,#8fb4ff)}.pgl{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);margin-top:4px}
+.br{display:grid;grid-template-columns:130px 1fr 34px;gap:10px;align-items:center;margin:8px 0;font-size:14px}.br div{height:12px;border-radius:9px;background:var(--line)}.br div i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#b9adff,#8fb4ff)}
+#ts{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:99;background:#17143a;color:#b9adff;padding:11px 20px;border-radius:99px;font-size:14px;display:none;border:1px solid #b9adff}
+@media (max-width:860px){.nl,.tl{display:none}nav>.logo{margin-right:auto}.menu{display:block}nav.open{flex-wrap:wrap;background:rgba(23,20,58,.96)}nav.open .nl{display:flex;flex-direction:column;width:100%;order:9;gap:14px}#app{grid-template-columns:1fr;grid-template-rows:auto 1fr}.sb{flex-direction:row;overflow-x:auto;padding:10px}.sb .logo{display:none}.sb button{white-space:nowrap}.sb .out{margin:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="cr"></div><div id="cd"></div>
+<nav id="nav"><a class="logo" href="#hero"><span class="mk">🎓</span><span>Job<b>Bridge</b></span></a>
+<div class="nl"><a class="l" href="#hero">Home</a><a class="l" href="#about">About Us</a><a class="l" href="#college">College Information</a><a class="l" href="#careers">Career Opportunities</a><a class="l" href="#process">Recruitment Process</a><a class="l" href="#contact">Contact Us</a></div>
+<button class="tl" data-act="choose">Log in</button><button class="btn dk s" data-act="choose">Apply Now</button><button class="menu" id="mb" aria-label="Menu">☰</button></nav>
+
+<header id="hero"><canvas id="c" aria-hidden="true"></canvas>
+<div class="hero-t"><h1>Discover<br>Opportunities.<br>Build Your Future.</h1><h4 class="sub">TEACHING &amp; NON-TEACHING CAREERS</h4>
+<p>Explore teaching and non-teaching career opportunities and become part of our academic community.</p>
+<div class="hb"><a class="btn dk" href="#careers">Explore Opportunities</a><a class="pl" href="#process"><i>&#9654;</i> How it works</a></div></div>
+</header>
+
+<div class="mq"><div id="mq"></div></div>
+
+<section class="s" id="about"><h2>A bridge between our college and its next colleagues</h2>
+<p>JobBridge moves faculty and staff hiring online. Applicants apply once and follow every application. HR reviews and interviews. The Administrator oversees it all and approves final decisions.</p>
+<div class="grid">
+<div class="card ft tilt"><h3>For Applicants</h3><p>Register as a Fresher or Experienced candidate, upload a resume, apply for several roles and watch each status change.</p></div>
+<div class="card ft tilt"><h3>For HR</h3><p>Filter candidates, review documents, shortlist, schedule interviews and recommend selections.</p></div>
+<div class="card ft tilt"><h3>For Administrators</h3><p>Control vacancies, HR accounts and departments, view reports and keep a full audit trail.</p></div></div></section>
+
+<section class="s" id="college"><h2>Built for our institution</h2>
+<p>College name, logo and contact details are configurable, so the same system can carry official branding without a redesign. Try it: log in as Administrator and open Settings.</p></section>
+
+<section class="s" id="careers"><h2>Career opportunities</h2>
+<p>Vacancies are shown to registered applicants after they log in, so each person sees roles matched to their profile.</p>
+<div class="grid">
+<div class="card tilt"><span class="tag">Teaching</span><h3>Faculty roles</h3><p class="note">Professor, Associate Professor, Assistant Professor, Lecturer</p></div>
+<div class="card tilt"><span class="tag t">Non-Teaching</span><h3>Technical and lab roles</h3><p class="note">Lab Assistant, Technical Assistant, Laboratory Instructor</p></div>
+<div class="card tilt"><span class="tag t">Non-Teaching</span><h3>Administrative roles</h3><p class="note">Administrative Staff, Office Assistant</p></div></div>
+<p style="margin-top:28px"><button class="btn n" data-act="choose">Log in to see open positions</button></p></section>
+
+<section class="s" id="process"><h2>How recruitment works</h2><p>Seven clear stages. Applicants are notified whenever their status changes.</p><div class="steps" id="steps"></div></section>
+
+<div class="cta"><h2>Ready to join our academic community?</h2><p>Register in minutes, upload your resume and apply for the roles that fit you.</p><button class="btn" data-act="choose">Login or Register</button></div>
+
+<footer id="contact"><div class="f"><div><h4>About JobBridge</h4>College recruitment, made transparent.</div><div><h4>College Information</h4><span class="cn">Your College Name</span><br>hr@yourcollege.edu<br>+91 00000 00000</div><div><h4>Available Careers</h4><a href="#careers">Teaching</a><a href="#careers">Non-Teaching</a></div><div><h4>Legal</h4><a href="#contact">Privacy Policy</a><a href="#contact">Terms and Conditions</a></div></div>
+<p style="text-align:center;margin-top:28px">Prototype with sample data. All information shown is synthetic.</p></footer>
+
+<div id="app"></div>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true"><div class="box" id="box"></div></div>
+<div id="ts"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script>
+(function(){
+var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+var $=function(s){return document.querySelector(s)};
+/* ===== animated cursor ===== */
+if(fine){var cd=$('#cd'),cr=$('#cr'),tr=[],px=innerWidth/2,py=innerHeight/2,rx=px,ry=py;
+for(var i=0;i<7;i++){var t=document.createElement('div');t.className='tr';t.style.opacity=(1-i/8)*.55;t.style.transform='scale('+(1-i/9)+')';document.body.appendChild(t);tr.push({e:t,x:px,y:py})}
+addEventListener('pointermove',function(e){px=e.clientX;py=e.clientY;cd.style.transform='translate('+px+'px,'+py+'px)'});
+addEventListener('pointerdown',function(){cr.classList.add('d')});addEventListener('pointerup',function(){cr.classList.remove('d')});
+document.addEventListener('pointerover',function(e){cr.classList.toggle('h',!!e.target.closest('a,button,input,select,textarea,.card,.pick'))});
+(function f(){rx+=(px-rx)*.16;ry+=(py-ry)*.16;cr.style.transform='translate('+rx+'px,'+ry+'px)';var lx=px,ly=py;
+tr.forEach(function(o,i){o.x+=(lx-o.x)*(.34-i*.03);o.y+=(ly-o.y)*(.34-i*.03);o.e.style.transform='translate('+o.x+'px,'+o.y+'px) scale('+(1-i/9)+')';lx=o.x;ly=o.y});requestAnimationFrame(f)})()}
+/* tilt */
+document.addEventListener('pointermove',function(e){if(reduce)return;var c=e.target.closest('.tilt');if(!c)return;var r=c.getBoundingClientRect();c.style.transform='perspective(700px) rotateY('+((e.clientX-r.left)/r.width-.5)*10+'deg) rotateX('+(-((e.clientY-r.top)/r.height-.5))*10+'deg)'});
+document.addEventListener('pointerout',function(e){var c=e.target.closest&&e.target.closest('.tilt');if(c&&!c.contains(e.relatedTarget))c.style.transform=''});
+/* ===== 3D hero ===== */
+var cv=$('#c');
+try{var R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));
+var S=new THREE.Scene(),C=new THREE.PerspectiveCamera(45,1,.1,100);C.position.set(0,0,14);
+S.add(new THREE.AmbientLight(0xc9c2ff,.75));var L=new THREE.DirectionalLight(0xffffff,1.15);L.position.set(-5,7,9);S.add(L);var L2=new THREE.PointLight(0x7c6df0,1.6,60);L2.position.set(7,-4,6);S.add(L2);
+var W=new THREE.Group(),items=[],VW=20,VH=11;S.add(W);
+function mat(c,o){return new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.5,metalness:.08},o||{}))}
+function stripe(a,b,v){var k=document.createElement('canvas');k.width=k.height=128;var x=k.getContext('2d');x.fillStyle=a;x.fillRect(0,0,128,128);x.fillStyle=b;for(var i=0;i<128;i+=16){if(v)x.fillRect(i,0,8,128);else x.fillRect(0,i,128,8)}var t=new THREE.CanvasTexture(k);t.wrapS=t.wrapT=THREE.RepeatWrapping;return t}
+function put(g,m,x,y,z,dp,sp,rx,ry){var o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.rotation.set(rx,ry,0);o.userData={x:x,y:y,z:z,dp:dp,sp:sp,rx:rx,ry:ry,ox:0,oy:0};W.add(o);items.push(o);return o}
+var B=THREE.BoxGeometry,Sp=THREE.SphereGeometry,Cy=THREE.CylinderGeometry;
+put(new B(3.2,3.2,3.2),mat(0x4a3eb0),-.3,1,0,1,.2,.5,.6);
+put(new Cy(1.5,1.5,2.4,6),mat(0xa093f7),3.6,-.1,.6,1.3,.25,.4,.3);
+put(new B(1.9,1.9,1.9),mat(0x17143a,{roughness:.65}),3.5,2.7,-1.6,.6,.3,.2,.5);
+put(new Cy(.85,.85,1.3,6),mat(0x17143a,{roughness:.65}),6.2,.7,-1.2,.5,.4,.3,.2);
+put(new Sp(1.35,48,32),mat(0xffffff,{map:stripe('#7567e0','#4a3eb0',true)}),4.6,-2.2,1.4,1.6,.6,.3,0);
+put(new Sp(1.05,48,32),mat(0xffffff,{map:stripe('#8e81f0','#5a4cc8',false)}),-3.2,-2.3,1.3,1.4,.5,.2,0);
+put(new Sp(.38,24,16),mat(0xa093f7),-3.4,1.4,1,1.8,.4,0,0);
+put(new Sp(.42,24,16),mat(0x8d80ee),1.8,3.6,.4,1.2,.4,0,0);
+put(new Sp(.45,24,16),mat(0x6d5fd6),6,-3,.5,1.5,.4,0,0);
+put(new Sp(.55,24,16),mat(0xffffff,{map:stripe('#8e81f0','#4a3eb0',true)}),5.9,2.8,0,1.3,.5,0,0);
+put(new THREE.TorusGeometry(1.8,.4,24,64),mat(0x9486f4),-3.9,-.3,.4,1.1,.2,1.1,0);
+var dsc=put(new Cy(2.7,2.7,.12,64),mat(0x9183f2,{transparent:true,opacity:.9}),-1.6,3.5,-1,.7,.15,1.25,.2);dsc.scale.set(1,1,.55);
+put(new B(1,1,1),mat(0xa093f7),-.6,-3.2,1.6,1.7,.35,.5,.5);
+var sh=put(new Cy(3.2,3.2,.05,64),mat(0x1a1650,{transparent:true,opacity:.35}),3.8,-3.5,-2.4,.3,0,1.45,0);sh.scale.set(1.2,1,.6);
+var mx=0,my=0;addEventListener('pointermove',function(e){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+function size(){var w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();VH=2*C.position.z*Math.tan(C.fov*Math.PI/360);VW=VH*C.aspect;W.position.set(w>860?3.4:0,w>860?-.2:-3.4,0);W.scale.setScalar(w>860?.95:.6)}
+size();addEventListener('resize',size);var ck=new THREE.Clock(),vis=true;new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(cv);
+(function lp(){requestAnimationFrame(lp);if(!vis)return;var t=reduce?0:ck.getElapsedTime(),sc=W.scale.x,cx=(mx*VW-W.position.x)/sc,cy=(-my*VH-W.position.y)/sc;
+items.forEach(function(o){var d=o.userData,dx=d.x-cx,dy=d.y-cy,dist=Math.sqrt(dx*dx+dy*dy)||1,push=Math.max(0,1-dist/5)*2.2*d.dp;
+var tx=mx*d.dp*2.4+dx/dist*push,ty=-my*d.dp*1.8+dy/dist*push+Math.sin(t*.8+d.x)*.18;
+d.ox+=(tx-d.ox)*.07;d.oy+=(ty-d.oy)*.07;o.position.x=d.x+d.ox;o.position.y=d.y+d.oy;
+o.rotation.x+=((d.rx+t*d.sp*.35+my*d.dp*1.1)-o.rotation.x)*.08;o.rotation.y+=((d.ry+t*d.sp*.45+mx*d.dp*1.6)-o.rotation.y)*.08});
+C.position.x+=(mx*1.2-C.position.x)*.04;C.position.y+=(-my*.8-C.position.y)*.04;C.lookAt(0,0,0);R.render(S,C)})()}catch(err){cv.style.display='none'}
+if(window.gsap&&!reduce){gsap.from('.hero-t h1',{y:40,opacity:0,duration:1});gsap.from('.hero-t p,.hero-t .btn',{y:24,opacity:0,duration:.8,delay:.4,stagger:.12})}
+document.querySelectorAll('[data-n]').forEach(function(el){var n=+el.dataset.n,o={v:0};if(window.gsap&&!reduce)gsap.to(o,{v:n,duration:1.4,delay:1,onUpdate:function(){el.textContent=Math.round(o.v)}});else el.textContent=n});
+var mqt=['Assistant Professor','Lab Assistant','Lecturer','Technical Assistant','Associate Professor','Administrative Staff','Laboratory Instructor','Office Assistant'].map(function(x){return '<span>'+x+'</span><i>✦</i>'}).join('');$('#mq').innerHTML=mqt+mqt;
+$('#steps').innerHTML=['Registration','Profile Creation','Resume Upload','Application Submission','HR Verification','Interview','Final Selection'].map(function(s,i){return '<div class="step"><i>'+(i+1)+'</i><span>'+s+'</span></div>'}).join('');
+/* ===== sample data (will come from the backend) ===== */
+var ST=['Applied','Under Review','Shortlisted','Interview Scheduled','Selected'];
+function J(t,d,ty,ex,q,em,dl){return{t:t,d:d,ty:ty,ex:ex,q:q,em:em,dl:dl,open:true}}
+var D={college:'Your College Name',
+jobs:[J('Assistant Professor','Computer Science','Teaching','Experienced','M.Tech / Ph.D.','Full-time','30 Jan 2027'),J('Associate Professor','Electronics','Teaching','Experienced','Ph.D. + 8 yrs','Full-time','15 Feb 2027'),J('Lecturer','Mathematics','Teaching','Fresher','M.Sc. Mathematics','Contract','10 Feb 2027'),J('Lab Assistant','Computer Science','Non-Teaching','Fresher','Diploma / B.Sc.','Full-time','05 Feb 2027'),J('Technical Assistant','Mechanical','Non-Teaching','Experienced','Diploma + 2 yrs','Full-time','20 Feb 2027'),J('Laboratory Instructor','Physics','Non-Teaching','Fresher','B.Sc. Physics','Contract','28 Jan 2027'),J('Administrative Staff','Administration','Non-Teaching','Fresher','Any degree','Full-time','12 Feb 2027'),J('Office Assistant','Accounts','Non-Teaching','Experienced','B.Com + 1 yr','Full-time','25 Feb 2027')],
+me:{n:'Demo Applicant',yrs:0,resume:'',saved:false},
+apps:[{j:3,st:'Under Review'},{j:2,st:'Shortlisted'}],
+people:[{n:'Ananya Rao',yrs:0,q:'M.Sc. Maths',j:2,st:'Applied'},{n:'Karthik Verma',yrs:6,q:'Ph.D. CSE',j:0,st:'Under Review'},{n:'Meera Nair',yrs:0,q:'B.Sc. Physics',j:5,st:'Applied'},{n:'Suresh Babu',yrs:4,q:'Diploma ME',j:4,st:'Shortlisted'},{n:'Divya Sharma',yrs:9,q:'Ph.D. ECE',j:1,st:'Interview Scheduled'},{n:'Rahul Menon',yrs:0,q:'B.Sc. CS',j:3,st:'Applied'},{n:'Lakshmi Devi',yrs:2,q:'B.Com',j:7,st:'Under Review'},{n:'Imran Khan',yrs:0,q:'BBA',j:6,st:'Rejected'}],
+hr:[{n:'Priya Reddy',e:'priya@college.edu',on:true},{n:'Vikram Singh',e:'vikram@college.edu',on:true},{n:'Neha Joshi',e:'neha@college.edu',on:false}],
+depts:['Computer Science','Electronics','Mathematics','Mechanical','Physics','Accounts','Administration'],
+iv:[{n:'Divya Sharma',j:1,d:'2027-01-18',t:'10:30',i:'Bring original certificates. Reach 15 minutes early.'}],
+notes:['Your application for Lecturer was shortlisted.','Welcome to JobBridge. Complete your profile to apply.'],
+logs:[]};
+function log(role,m){D.logs.unshift([new Date().toLocaleTimeString(),role,m])}log('Admin','Prototype session started');
+function cat(y){return y>0?'Experienced':'Fresher'}
+function toast(m){var t=$('#ts');t.textContent=m;t.style.display='block';clearTimeout(toast.k);toast.k=setTimeout(function(){t.style.display='none'},2200)}
+function tag(s){var c=/Selected|Recommended|Open/.test(s)?' ok':/Rejected|Closed|Withdrawn|Inactive/.test(s)?' bad':/Shortlisted|Interview/.test(s)?' t':'';return '<span class="tag'+c+'">'+s+'</span>'}
+function kpi(a){return '<div class="kpi">'+a.map(function(x){return '<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join('')+'</div>'}
+function pn(t,b){return '<div class="pn"><h3>'+t+'</h3>'+b+'</div>'}
+function tbl(h,r){return '<table><tr>'+h.map(function(x){return '<th>'+x+'</th>'}).join('')+'</tr>'+r.map(function(x){return '<tr>'+x.map(function(c){return '<td>'+c+'</td>'}).join('')+'</tr>'}).join('')+'</table>'}
+function bars(m){var mx=Math.max.apply(null,m.map(function(x){return x[1]}))||1;return m.map(function(x){return '<div class="br"><span>'+x[0]+'</span><div><i style="width:'+x[1]/mx*100+'%"></i></div><b>'+x[1]+'</b></div>'}).join('')}
+function btn(a,i,l,c,x){return '<button class="btn s '+(c||'n')+'" data-act="'+a+'" data-i="'+i+'" '+(x||'')+'>'+l+'</button>'}
+/* ===== role chooser, login, register ===== */
+var dlg=$('#dlg'),box=$('#box');function open(h){box.innerHTML=h;dlg.classList.add('on')}function close(){dlg.classList.remove('on')}
+function choose(){open('<h3>Welcome to JobBridge</h3><p class="note">Choose how you want to log in.</p><div class="pick"><button data-act="login" data-i="Applicant"><span class="mk">🧑‍🎓</span><span><b>Applicant Login</b><span>Apply for teaching and non-teaching positions</span></span></button><button data-act="login" data-i="HR"><span class="mk">🧑‍💼</span><span><b>Recruiter / HR Login</b><span>Review applicants and schedule interviews</span></span></button><button data-act="login" data-i="Admin"><span class="mk">🛡️</span><span><b>Administrator Login</b><span>Manage the whole recruitment system</span></span></button></div><p><button class="btn g s" data-act="close" style="color:var(--ink)">Close</button></p>')}
+function login(role){open('<h3>'+role+' sign in</h3><p class="note">Prototype: any email and password will work. The real system uses Spring Security with hashed passwords.</p><form data-act="enter" data-i="'+role+'"><input type="email" placeholder="Email" required><input type="password" placeholder="Password" required><button class="btn n">Sign in</button></form>'+(role=='Applicant'?'<p class="note" style="margin-top:14px">New here? <a href="#" data-act="reg">Register as an applicant</a></p>':'')+'<p><button class="btn g s" data-act="choose" style="color:var(--ink)">Back</button></p>')}
+function reg(){open('<h3>Create applicant account</h3><p class="note">Your category is confirmed from the experience you enter.</p><form data-act="enter" data-i="Applicant"><input placeholder="Full name" required><input type="email" placeholder="Email" required><input placeholder="Mobile number" required><input placeholder="Highest qualification" required><input type="number" min="0" id="ry" placeholder="Years of work experience (0 if none)" required><p class="note" id="rc">Category: Fresher</p><button class="btn n">Create account</button></form><p><button class="btn g s" data-act="choose" style="color:var(--ink)">Back</button></p>');$('#ry').oninput=function(){$('#rc').textContent='Category: '+cat(+this.value)}}
+/* ===== dashboards ===== */
+var role='',tab='dash';
+var TB={Applicant:[['dash','Dashboard'],['prof','My Profile'],['jobs','Available Positions'],['apps','My Applications'],['res','Resume'],['not','Notifications'],['set','Settings']],HR:[['dash','Overview'],['ppl','Applicants'],['iv','Interviews'],['sel','Final Selection'],['jobs','Vacancies']],Admin:[['dash','Overview'],['hr','HR Accounts'],['jobs','Vacancies'],['dep','Departments'],['rep','Reports'],['log','Audit Logs'],['set','Settings']]};
+function enter(r){role=r;tab='dash';close();$('#app').classList.add('on');document.body.style.overflow='hidden';shell();log(r,'Logged in')}
+function shell(){var a=$('#app');a.innerHTML='<aside class="sb"><span class="logo"><span class="mk">🎓</span><span>Job<b>Bridge</b></span></span>'+TB[role].map(function(t){return '<button class="'+(t[0]==tab?'on':'')+'" data-act="tab" data-i="'+t[0]+'">'+t[1]+(role=='Applicant'&&t[0]=='not'?'<em>'+D.notes.length+'</em>':'')+'</button>'}).join('')+'<button class="out" data-act="out">Log out</button></aside><main class="mn" id="mn"></main>';view()}
+function view(){var f=V[role][tab]||V[role].dash;$('#mn').innerHTML=f();$('#mn').scrollTop=0}
+var V={Applicant:{},HR:{},Admin:{}};
+function head(t,s){return '<div class="hd"><div><h2>'+t+'</h2><p class="note" style="margin:4px 0 0">'+s+'</p></div>'+tag(role)+'</div>'}
+function pct(){return 60+(D.me.resume?25:0)+(D.me.saved?15:0)}
+V.Applicant.dash=function(){var c=cat(D.me.yrs);return head('Welcome, '+D.me.n,'Category: '+c)+'<div style="display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin-bottom:22px"><div class="ring" style="--p:'+pct()+'"><b>'+pct()+'%</b></div><div><b>Profile completion</b><p class="note" style="margin:2px 0">Upload a resume and save your profile to reach 100%.</p></div></div>'+kpi([[D.apps.length,'Applications'],[D.apps.filter(function(a){return a.st=='Shortlisted'}).length,'Shortlisted'],[D.apps.filter(function(a){return a.st=='Interview Scheduled'}).length,'Interviews'],[D.jobs.filter(function(j){return j.open}).length,'Open positions']])+pn('Latest notifications','<ul style="margin:0;padding-left:18px">'+D.notes.slice(0,3).map(function(n){return '<li>'+n+'</li>'}).join('')+'</ul>')};
+V.Applicant.prof=function(){return head('My Profile','Experience decides your category, not just your selection')+pn('Personal and professional details','<div class="fm"><input value="'+D.me.n+'" id="pn"><input type="email" value="demo@applicant.test"><input placeholder="Mobile number" value="+91 90000 00000"><input placeholder="Highest qualification" value="M.Sc. Mathematics"><input type="number" min="0" id="py" value="'+D.me.yrs+'" placeholder="Years of experience"><p class="note" id="pc">Category: '+cat(D.me.yrs)+'</p>'+(D.me.yrs>0?'<input placeholder="Previous organization"><input placeholder="Previous designation">':'<input placeholder="Graduation year"><input placeholder="Technical skills and certifications">')+'<button class="btn n" data-act="saveprof">Save profile</button></div>')};
+V.Applicant.jobs=function(){return head('Available Positions','Open vacancies from the database')+'<div class="bar"><input id="jq" placeholder="Search title or department"><select id="jt"><option value="">All types</option><option>Teaching</option><option>Non-Teaching</option></select><select id="je"><option value="">Any experience</option><option>Fresher</option><option>Experienced</option></select></div><div class="grid" id="jg">'+jobCards()+'</div>'};
+function jobCards(){var q=($('#jq')||{value:''}).value.toLowerCase(),t=($('#jt')||{value:''}).value,e=($('#je')||{value:''}).value;
+var h=D.jobs.map(function(j,i){return[j,i]}).filter(function(x){var j=x[0];return j.open&&(!q||(j.t+j.d).toLowerCase().indexOf(q)>-1)&&(!t||j.ty==t)&&(!e||j.ex==e)}).map(function(x){var j=x[0],i=x[1],ap=D.apps.some(function(a){return a.j==i}),ok=j.ex=='Fresher'||D.me.yrs>0;
+return '<article class="card tilt"><span class="tag'+(j.ty=='Teaching'?'':' t')+'">'+j.ty+'</span> <span class="tag">'+j.ex+'</span><h3>'+j.t+'</h3><p class="note">'+j.d+' · '+j.em+'<br>Qualification: '+j.q+'<br>Location: Main Campus<br>Apply by: '+j.dl+'</p><div class="ac">'+btn('det',i,'View Details','g')+(ap?'<button class="btn s" disabled>Applied</button>':ok?btn('apply',i,'Apply Now','','style="background:var(--navy);color:#fff"'):'<button class="btn s" disabled>Experience required</button>')+'</div></article>'}).join('');
+return h||'<p class="note">No positions match. Clear a filter to see all vacancies.</p>'}
+V.Applicant.apps=function(){return head('My Applications','Track every application')+(D.apps.length?D.apps.map(function(a,i){var j=D.jobs[a.j],k=ST.indexOf(a.st);return pn(j.t+' · '+j.d,tag(a.st)+'<div class="pg">'+ST.map(function(s,x){return '<i class="'+(x<=k?'on':'')+'"></i>'}).join('')+'</div><div class="pgl">'+ST.map(function(s){return '<span>'+s.split(' ')[0]+'</span>'}).join('')+'</div>'+(a.st!='Selected'&&a.st!='Withdrawn'?'<p>'+btn('wd',i,'Withdraw','r')+'</p>':''))}).join(''):'<p class="note">No applications yet. Open Available Positions and apply.</p>')};
+V.Applicant.res=function(){return head('Resume','PDF, DOC or DOCX, up to 5 MB')+pn('Your resume',(D.me.resume?'<p>Current file: <b>'+D.me.resume+'</b></p>':'<p class="note">No resume uploaded yet.</p>')+'<input type="file" id="rf" accept=".pdf,.doc,.docx"><p class="note">Files are stored privately and shown only to authorised HR staff.</p>')};
+V.Applicant.not=function(){return head('Notifications','Status changes and interview alerts')+pn('Inbox','<ul style="margin:0;padding-left:18px">'+D.notes.map(function(n){return '<li style="margin:6px 0">'+n+'</li>'}).join('')+'</ul>')};
+V.Applicant.set=function(){return head('Account Settings','Password and preferences')+pn('Change password','<div class="fm"><input type="password" placeholder="Current password"><input type="password" placeholder="New password"><button class="btn n" data-act="toast" data-i="Password updated (demo)">Update password</button></div>')};
+function pc(f){return D.people.filter(f).length}
+V.HR.dash=function(){var m={};D.people.forEach(function(p){var d=D.jobs[p.j].d;m[d]=(m[d]||0)+1});return head('HR Overview','Recruitment at a glance')+kpi([[D.people.length,'Total applicants'],[pc(function(p){return p.yrs==0}),'Freshers'],[pc(function(p){return p.yrs>0}),'Experienced'],[pc(function(p){return p.st=='Applied'}),'New applications'],[pc(function(p){return p.st=='Shortlisted'}),'Shortlisted'],[pc(function(p){return p.st=='Interview Scheduled'}),'Interviews'],[pc(function(p){return p.st=='Selected'}),'Selected']])+pn('Applicants by department',bars(Object.keys(m).map(function(k){return[k,m[k]]})))};
+V.HR.ppl=function(){return head('Applicants','Review, shortlist or reject')+'<div class="bar"><input id="pq" placeholder="Search applicants"><select id="pt"><option value="">All categories</option><option>Fresher</option><option>Experienced</option></select></div><div class="pn" id="pl">'+pplTable()+'</div>'};
+function pplTable(){var q=($('#pq')||{value:''}).value.toLowerCase(),t=($('#pt')||{value:''}).value;
+return tbl(['Name','Category','Qualification','Applied for','Status','Actions'],D.people.map(function(p,i){return[p,i]}).filter(function(x){return(!q||x[0].n.toLowerCase().indexOf(q)>-1)&&(!t||cat(x[0].yrs)==t)}).map(function(x){var p=x[0],i=x[1];return[p.n,cat(p.yrs)+(p.yrs?' ('+p.yrs+' yrs)':''),p.q,D.jobs[p.j].t,tag(p.st),'<div class="ac">'+(p.st=='Rejected'||p.st=='Selected'||p.st=='Recommended'?'':btn('sl',i,'Shortlist')+btn('sc',i,'Interview','g')+btn('rj',i,'Reject','r'))+'</div>']}))}
+V.HR.iv=function(){return head('Interviews','Scheduled interviews')+pn('Schedule',D.iv.length?tbl(['Candidate','Position','Date','Time','Instructions'],D.iv.map(function(v){return[v.n,D.jobs[v.j].t,v.d,v.t,v.i]})):'<p class="note">No interviews yet. Open Applicants and choose Interview.</p>')};
+V.HR.sel=function(){var r=D.people.map(function(p,i){return[p,i]}).filter(function(x){return/Shortlisted|Interview|Recommended/.test(x[0].st)});return head('Final Selection','Recommend candidates. The Administrator approves.')+pn('Candidates',r.length?tbl(['Name','Position','Status','Action'],r.map(function(x){return[x[0].n,D.jobs[x[0].j].t,tag(x[0].st),x[0].st=='Recommended'?'Awaiting admin approval':btn('rc',x[1],'Recommend')]})):'<p class="note">No candidates ready yet.</p>')};
+V.HR.jobs=function(){return head('Vacancies','Read-only for HR. Admin publishes.')+pn('Current vacancies',tbl(['Position','Department','Type','Status'],D.jobs.map(function(j){return[j.t,j.d,j.ty,tag(j.open?'Open':'Closed')]})))};
+V.Admin.dash=function(){var pa=D.people.filter(function(p){return p.st=='Recommended'});return head('Administrator Overview','You control the whole system')+kpi([[D.jobs.filter(function(j){return j.open}).length,'Open vacancies'],[D.hr.filter(function(h){return h.on}).length,'Active HR users'],[D.people.length,'Applicants'],[pa.length,'Pending approvals']])+pn('Final selections awaiting approval',pa.length?tbl(['Name','Position','Action'],D.people.map(function(p,i){return[p,i]}).filter(function(x){return x[0].st=='Recommended'}).map(function(x){return[x[0].n,D.jobs[x[0].j].t,btn('ap',x[1],'Approve selection')]})):'<p class="note">Nothing waiting. HR recommendations will appear here.</p>')+pn('Recent activity',tbl(['Time','Role','Action'],D.logs.slice(0,5)))};
+V.Admin.hr=function(){return head('HR Accounts','Create and control recruiters')+pn('Create HR account','<div class="fm"><input id="hn" placeholder="Full name"><input id="he" type="email" placeholder="Official email"><button class="btn n" data-act="addhr">Create account</button></div>')+pn('HR users',tbl(['Name','Email','Status','Action'],D.hr.map(function(h,i){return[h.n,h.e,tag(h.on?'Active':'Inactive'),btn('th',i,h.on?'Deactivate':'Activate',h.on?'r':'n')]})))};
+V.Admin.jobs=function(){return head('Vacancies','Create, edit and close positions')+pn('Create vacancy','<div class="fm"><input id="vt" placeholder="Job title"><select id="vd">'+D.depts.map(function(d){return '<option>'+d+'</option>'}).join('')+'</select><select id="vy"><option>Teaching</option><option>Non-Teaching</option></select><select id="ve"><option>Fresher</option><option>Experienced</option></select><input id="vq" placeholder="Required qualification"><button class="btn n" data-act="addjob">Publish vacancy</button></div>')+pn('All vacancies',tbl(['Position','Department','Eligibility','Status','Action'],D.jobs.map(function(j,i){return[j.t,j.d,j.ex+' · '+j.q,tag(j.open?'Open':'Closed'),btn('tj',i,j.open?'Close':'Reopen',j.open?'r':'n')]})))};
+V.Admin.dep=function(){return head('Departments','Manage college departments')+pn('Add department','<div class="fm"><input id="dn" placeholder="Department name"><button class="btn n" data-act="adddep">Add</button></div>')+pn('Departments','<p>'+D.depts.map(function(d){return tag(d)}).join(' ')+'</p>')};
+V.Admin.rep=function(){var m={};D.people.forEach(function(p){m[p.st]=(m[p.st]||0)+1});return head('Reports','Recruitment statistics')+pn('Applications by status',bars(Object.keys(m).map(function(k){return[k,m[k]]})))+pn('Applicants by category',bars([['Fresher',pc(function(p){return p.yrs==0})],['Experienced',pc(function(p){return p.yrs>0})]]))};
+V.Admin.log=function(){return head('Audit Logs','Every administrative action is recorded')+pn('Activity',tbl(['Time','Role','Action'],D.logs))};
+V.Admin.set=function(){return head('System Settings','Institution branding and information')+pn('College details','<div class="fm"><input id="cn" value="'+D.college+'" placeholder="College name"><button class="btn n" data-act="savecn">Save branding</button><p class="note">The name updates across the website. Logo upload comes in the full version.</p></div>')};
+/* ===== actions ===== */
+function setp(i,st,m){D.people[i].st=st;log(role,m+' '+D.people[i].n);toast(m+' '+D.people[i].n);view()}
+document.addEventListener('submit',function(e){var f=e.target.closest('[data-act="enter"]');if(f){e.preventDefault();var ry=$('#ry');if(ry)D.me.yrs=+ry.value;enter(f.dataset.i)}});
+document.addEventListener('input',function(e){var id=e.target.id;if(id=='jq'||id=='jt'||id=='je')$('#jg').innerHTML=jobCards();if(id=='pq'||id=='pt')$('#pl').innerHTML=pplTable();if(id=='py'){var y=+e.target.value;$('#pc').textContent='Category: '+cat(y)}});
+document.addEventListener('change',function(e){if(e.target.id=='rf'&&e.target.files[0]){D.me.resume=e.target.files[0].name;D.notes.unshift('Resume uploaded: '+D.me.resume);log('Applicant','Resume uploaded');toast('Resume uploaded');shell()}});
+document.addEventListener('click',function(e){var b=e.target.closest('[data-act]');if(!b||b.tagName=='FORM'){if(e.target===dlg)close();return}var a=b.dataset.act,i=b.dataset.i;if(a!='enter')e.preventDefault&&e.preventDefault();
+if(a=='choose')choose();else if(a=='login')login(i);else if(a=='reg')reg();else if(a=='close')close();
+else if(a=='tab'){tab=i;shell()}else if(a=='out'){log(role,'Logged out');$('#app').classList.remove('on');document.body.style.overflow='';toast('Logged out')}
+else if(a=='toast')toast(i);
+else if(a=='saveprof'){D.me.n=$('#pn').value||D.me.n;D.me.yrs=Math.max(0,+$('#py').value||0);D.me.saved=true;toast('Profile saved. Category: '+cat(D.me.yrs));shell()}
+else if(a=='apply'){D.apps.push({j:+i,st:'Applied'});D.notes.unshift('Application submitted for '+D.jobs[i].t);log('Applicant','Applied for '+D.jobs[i].t);toast('Application submitted');$('#jg').innerHTML=jobCards()}
+else if(a=='det'){var j=D.jobs[i];open('<h3>'+j.t+'</h3><p class="note">'+j.d+' · '+j.em+' · '+j.ty+'</p><p>Qualification: '+j.q+'<br>Eligibility: '+j.ex+' candidates<br>Apply by: '+j.dl+'</p><p><button class="btn g s" data-act="close" style="color:var(--ink)">Close</button></p>')}
+else if(a=='wd'){D.apps[i].st='Withdrawn';log('Applicant','Withdrew application');view()}
+else if(a=='sl')setp(+i,'Shortlisted','Shortlisted');
+else if(a=='rj'){open('<h3>Reject '+D.people[i].n+'</h3><p class="note">A reason is required and recorded.</p><div class="fm"><select id="rr"><option>Does not meet qualification</option><option>Insufficient experience</option><option>Incomplete documents</option><option>Position filled</option></select><button class="btn r" data-act="rj2" data-i="'+i+'">Confirm rejection</button><button class="btn g s" data-act="close" style="color:var(--ink)">Cancel</button></div>')}
+else if(a=='rj2'){var r=$('#rr').value;close();setp(+i,'Rejected','Rejected ('+r+'):')}
+else if(a=='sc'){open('<h3>Schedule interview</h3><p class="note">'+D.people[i].n+' · '+D.jobs[D.people[i].j].t+'</p><div class="fm"><input type="date" id="id"><input type="time" id="it"><textarea id="ii" rows="3" placeholder="Interview instructions"></textarea><button class="btn n" data-act="sc2" data-i="'+i+'">Schedule and notify</button><button class="btn g s" data-act="close" style="color:var(--ink)">Cancel</button></div>')}
+else if(a=='sc2'){var p=D.people[i];D.iv.push({n:p.n,j:p.j,d:$('#id').value||'TBD',t:$('#it').value||'TBD',i:$('#ii').value||'None'});close();setp(+i,'Interview Scheduled','Interview scheduled for')}
+else if(a=='rc')setp(+i,'Recommended','Recommended');else if(a=='ap')setp(+i,'Selected','Approved final selection of');
+else if(a=='addhr'){var n=$('#hn').value.trim(),m=$('#he').value.trim();if(!n||!m){toast('Enter name and email');return}D.hr.push({n:n,e:m,on:true});log('Admin','Created HR account '+n);toast('HR account created');view()}
+else if(a=='th'){D.hr[i].on=!D.hr[i].on;log('Admin',(D.hr[i].on?'Activated ':'Deactivated ')+D.hr[i].n);view()}
+else if(a=='addjob'){var t=$('#vt').value.trim();if(!t){toast('Enter a job title');return}D.jobs.push(J(t,$('#vd').value,$('#vy').value,$('#ve').value,$('#vq').value||'As per college policy','Full-time','31 Mar 2027'));log('Admin','Published vacancy '+t);toast('Vacancy published');view()}
+else if(a=='tj'){D.jobs[i].open=!D.jobs[i].open;log('Admin',(D.jobs[i].open?'Reopened ':'Closed ')+D.jobs[i].t);view()}
+else if(a=='adddep'){var d=$('#dn').value.trim();if(!d)return;D.depts.push(d);log('Admin','Added department '+d);view()}
+else if(a=='savecn'){D.college=$('#cn').value||D.college;document.querySelectorAll('.cn').forEach(function(x){x.textContent=D.college});log('Admin','Updated college branding');toast('Branding saved')}});
+addEventListener('keydown',function(e){if(e.key=='Escape')close()});
+$('#mb').onclick=function(){$('#nav').classList.toggle('open')};addEventListener('scroll',function(){$('#nav').classList.toggle('sc',scrollY>40)});
+})();
+</script>
+</body>
+</html>
